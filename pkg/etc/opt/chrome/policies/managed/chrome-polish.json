@@ -1,0 +1,21 @@
+{
+  "HighEfficiencyModeEnabled": true,
+  "NetworkPredictionOptions": 2,
+  "BackgroundModeEnabled": false,
+  "DiskCacheSize": 268435456,
+  "MetricsReportingEnabled": false,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false,
+  "PromotionsEnabled": false,
+  "UserFeedbackAllowed": false,
+  "FeedbackSurveysEnabled": false,
+  "PrivacySandboxPromptEnabled": false,
+  "PrivacySandboxSiteEnabledAdsEnabled": false,
+  "PrivacySandboxAdMeasurementEnabled": false,
+  "PrivacySandboxAdTopicsEnabled": false,
+  "ShoppingListEnabled": false,
+  "LensOverlaySettings": 1,
+  "SpellCheckServiceEnabled": false,
+  "GenAiDefaultSettings": 2,
+  "AIModeSettings": 1,
+  "GeminiSettings": 1
+}

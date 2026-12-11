@@ -1,0 +1,17 @@
+Package: chrome-polish
+Version: 1.0.0
+Section: web
+Priority: optional
+Architecture: all
+Maintainer: David L Norris <dave@webaugur.com>
+Enhances: google-chrome-stable
+Description: Lean system-wide policy for Google Chrome
+ Installs the managed enterprise policy file
+ /etc/opt/chrome/policies/managed/chrome-polish.json for Google Chrome.
+ It turns on Memory Saver, disables network prediction/prerendering and
+ background mode, caps the disk cache at 256 MiB, and turns off metrics and
+ crash reporting, URL-keyed data collection, promotions, feedback surveys,
+ the Privacy Sandbox ad features, shopping lists, the Lens overlay, cloud
+ spellcheck, and Chrome's generative-AI features (GenAI, AI Mode, Gemini).
+ Google Sync, Widevine DRM, hardware acceleration, omnibox search
+ suggestions and built-in Translate are left alone.
