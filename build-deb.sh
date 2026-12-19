@@ -10,7 +10,9 @@ OUT=${1:-$HOME/Documents/Grok_Automation/chrome-polish}
 VERSION=$(sed -n 's/^Version: //p' "$SRC/DEBIAN/control")
 DEB="$OUT/chrome-polish_${VERSION}_all.deb"
 
-python3 -m json.tool "$SRC/etc/opt/chrome/policies/managed/chrome-polish.json" >/dev/null
+for f in "$SRC"/etc/opt/chrome/policies/managed/*.json; do
+  python3 -m json.tool "$f" >/dev/null
+done
 
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT

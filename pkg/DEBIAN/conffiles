@@ -1,1 +1,3 @@
 /etc/opt/chrome/policies/managed/chrome-polish.json
+/etc/opt/chrome/policies/managed/hardware-acceleration.json
+/etc/opt/chrome/policies/managed/indianadell-no-ai.json
