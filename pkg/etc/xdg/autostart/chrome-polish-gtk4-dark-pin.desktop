@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=chrome-polish GTK4 dark-pin cleanup
+Comment=Remove stale gtk-application-prefer-dark-theme so Chrome follows Light/Dark live
+Exec=/usr/lib/chrome-polish/chrome-polish-gtk4-dark-pin
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

@@ -1,5 +1,5 @@
 Package: chrome-polish
-Version: 1.1.0
+Version: 1.1.1
 Section: web
 Priority: optional
 Architecture: all
@@ -10,6 +10,10 @@ Description: Lean system-wide policy for Google Chrome and Chromium
  /etc/opt/chrome/policies/managed/ (chrome-polish.json,
  hardware-acceleration.json, indianadell-no-ai.json) and mirrors them into
  /etc/chromium/policies/managed/ via symlinks.
+ .
+ Also removes a stale gtk-application-prefer-dark-theme line from each
+ user's ~/.config/gtk-4.0/settings.ini (at install and at login) so Google
+ Chrome follows live Light/Dark changes.
  Turns on Memory Saver and hardware acceleration, disables network
  prediction/prerendering and background mode, caps the disk cache at 256 MiB,
  and turns off metrics and crash reporting, URL-keyed data collection,

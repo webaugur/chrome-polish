@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # Clean existing users' homes at install/upgrade (runs as root, acts as each user).
+  for h in /root /home/*; do
+    [ -d "$h" ] || continue
+    [ -f "$h/.config/gtk-4.0/settings.ini" ] || continue
+    u=$(stat -c %U "$h" 2>/dev/null) || continue
+    if command -v runuser >/dev/null 2>&1; then
+      runuser -u "$u" -- env HOME="$h" XDG_CONFIG_HOME="$h/.config" /usr/lib/chrome-polish/chrome-polish-gtk4-dark-pin || true
+    fi
+  done
+fi
+exit 0

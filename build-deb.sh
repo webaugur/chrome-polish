@@ -19,6 +19,7 @@ trap 'rm -rf "$STAGE"' EXIT
 cp -a "$SRC/." "$STAGE/"
 find "$STAGE" -type d -exec chmod 0755 {} +
 find "$STAGE" -type f -exec chmod 0644 {} +
+chmod 0755 "$STAGE/usr/lib/chrome-polish/chrome-polish-gtk4-dark-pin" "$STAGE/DEBIAN/postinst"
 mkdir -p "$OUT"
 if dpkg-deb --help | grep -q -- '--root-owner-group'; then
   dpkg-deb --root-owner-group --build "$STAGE" "$DEB"

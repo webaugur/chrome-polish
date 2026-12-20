@@ -1,0 +1,13 @@
+#!/bin/sh
+# chrome-polish: drop a stale gtk-application-prefer-dark-theme key from the
+# user's GTK4 settings.ini. Plain GTK4 apps such as Google Chrome read it and
+# then miss live Light/Dark switches (Libadwaita ignores it). Leaves the file
+# alone when it is absent or lacks the key; keeps permissions and other lines.
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/settings.ini"
+[ -f "$cfg" ] && [ ! -L "$cfg" ] || exit 0
+grep -q '^gtk-application-prefer-dark-theme=' "$cfg" || exit 0
+tmp=$(mktemp "$cfg.chrome-polish.XXXXXX") || exit 0
+grep -v '^gtk-application-prefer-dark-theme=' "$cfg" > "$tmp" || true
+chmod --reference="$cfg" "$tmp" 2>/dev/null || true
+mv -f "$tmp" "$cfg"
+exit 0
